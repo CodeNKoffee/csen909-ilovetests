@@ -1,13 +1,18 @@
 'use client';
 // Floating guide that walks a TA through the full workflow across all views.
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '@/lib/store';
 
 export default function DemoGuide() {
   const { s, d } = useStore();
   const [open, setOpen] = useState(false);
   const [sure, setSure] = useState(false);
+  // Study harness: ?study=1 hides the guide for the rest of the tab session, so it cannot give the tasks away to participants.
+  const [study, setStudy] = useState(false);
+  useEffect(() => {
+    try { if (new URLSearchParams(location.search).get('study') === '1') sessionStorage.setItem('ilovetests-study', '1'); setStudy(sessionStorage.getItem('ilovetests-study') === '1'); } catch { /* ignore */ }
+  }, []);
   const nour = s.submissions['nour-frac'];
   const order = ['due', 'submitted', 'checked', 'drafted', 'confirmed', 'released'];
   const at = (st: string) => order.indexOf(nour.status) >= order.indexOf(st);
@@ -26,6 +31,7 @@ export default function DemoGuide() {
   const doneCount = steps.filter((x) => x.done).length;
 
   const cur = steps[next];
+  if (study) return null;
   return (
     <>
     {cur && (

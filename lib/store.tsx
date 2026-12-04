@@ -198,6 +198,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, d] = useReducer(reducer, undefined, initialState);
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    // Study harness (no visual change): ?reset=1 clears the saved demo so every participant starts from the same state.
+    try { if (new URLSearchParams(location.search).has('reset')) localStorage.removeItem(KEY); } catch { /* ignore */ }
     try { const raw = localStorage.getItem(KEY); if (raw) d({ type: 'load', state: { ...initialState(), ...JSON.parse(raw) } }); } catch { /* private mode */ }
     setReady(true);
   }, []);
