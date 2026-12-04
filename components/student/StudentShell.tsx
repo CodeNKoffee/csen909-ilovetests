@@ -44,7 +44,7 @@ export function StudentShell({ children, title, kicker }: { children: ReactNode;
 
         <div className="relative w-full max-w-[430px] h-dvh md:h-[min(880px,calc(100dvh-4rem))] bg-cream md:rounded-[44px] md:border-[3px] md:border-navy md:shadow-[0_40px_80px_-32px_rgba(16,44,65,.45)] flex flex-col overflow-hidden">
           <header className="flex items-center gap-3 px-5 pt-4 pb-2 bg-cream z-10">
-            <Link href="/" aria-label="iLoveTests start page" className="rounded-lg"><Wordmark size="text-[22px]" /></Link>
+            <Link href="/" aria-label="iLoveTests start page" className="rounded-lg min-h-11 inline-flex items-center"><Wordmark size="text-[22px]" /></Link>
             <span className="ml-auto text-[13px] font-semibold text-muted hidden min-[360px]:inline">Nour · 4B</span>
             <button ref={bell} type="button" onClick={open} aria-haspopup="dialog"
               aria-label={unread ? `Messages, ${unread} new` : 'Messages'}

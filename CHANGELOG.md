@@ -3,6 +3,25 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org).
 
+## [2.0.0] - Design B (Milestone 4)
+
+Heuristic enhancement of the Milestone 3 prototype, for the A/B usability study. See `docs/m4/HEURISTIC-AUDIT.md`.
+
+### Added
+- Check text, Grade, Release stepper with live counts.
+- Release confirmation naming the results and the audience.
+- Undo for confirmed and drafted answers.
+- Reasons next to disabled buttons.
+- Status legend on the grading screen.
+- Back button on the photo step of hand-in.
+
+### Changed
+- Queues show only ready work, with empty states that point to the next step.
+- Role switch reads “Working as”, with role titles.
+- All controls are at least 44 px high. No text is under 12 px.
+- Azure text is darker (5.6:1 on white). Grey text is darker (7.4:1).
+- Parent and student chart labels and values; tracker stages are written out.
+
 ## [Unreleased]
 
 ### Changed

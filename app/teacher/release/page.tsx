@@ -35,13 +35,13 @@ export default function Release() {
         </ul>
         {ready.length > 0 && (
           <div className="mt-4 rounded-xl bg-ice p-3 text-sm">
-            <Label>What {names.join(' and ')} and their families will get</Label>
+            <Label>What the pupil{ready.length === 1 ? '' : 's'} and parents will get</Label>
             Pupil: “Your result is back. Lukki has feedback for you!” · Parent: a weekly digest with confirmed results only.
           </div>
         )}
         {sure && (
           <div role="alertdialog" aria-label="Confirm release" className="mt-4 rounded-xl border-2 border-navy bg-white p-4 text-sm pop">
-            <b>Release {ready.length} result{ready.length === 1 ? '' : 's'} to {names.join(' and ')} and their parents?</b>
+            <b>Release {ready.length} result{ready.length === 1 ? '' : 's'} ({names.join(', ')}) to the pupil{ready.length === 1 ? '' : 's'} and parents?</b>
             <p className="text-muted mt-1">They are told straight away. You cannot take a released result back from them.</p>
             <div className="flex gap-2 mt-3">
               <Btn onClick={() => { d({ type: 'release', ids: ready.map((x) => x.id) }); setSure(false); }}>Yes, release now</Btn>
