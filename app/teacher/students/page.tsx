@@ -22,14 +22,14 @@ function FlagCard({ f }: { f: Flag }) {
       <ul className="text-sm list-disc pl-5 space-y-0.5">{f.evidence.map((e) => <li key={e}>{e}</li>)}</ul>
       {f.state === 'open' ? (
         <>
-          <label className="block text-[11px] uppercase tracking-wider font-semibold text-muted mt-3" htmlFor={`n-${f.id}`}>Note {st.name.split(' ')[0]} and the family will see (kind wording)</label>
+          <label className="block text-xs uppercase tracking-wider font-semibold text-muted mt-3" htmlFor={`n-${f.id}`}>Note {st.name.split(' ')[0]} and the family will see (kind wording)</label>
           <textarea id={`n-${f.id}`} value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 w-full border border-rule rounded-xl px-3 py-2 text-sm min-h-16" />
           <div className="flex gap-2 mt-3">
             <Btn disabled={!teacher} onClick={() => d({ type: 'flag', fid: f.id, state: 'confirmed', note })}>Confirm and send practice</Btn>
             <Btn kind="ghost" disabled={!teacher} onClick={() => d({ type: 'flag', fid: f.id, state: 'dismissed', note: '' })}>Dismiss</Btn>
           </div>
           {!teacher && <p className="text-xs text-muted mt-2">Only Mrs Rasha can confirm or dismiss red flags.</p>}
-          <p className="text-[11px] text-muted mt-2">The words “red flag” are only shown to teachers. Children see a kind practice note.</p>
+          <p className="text-xs text-muted mt-2">The words “red flag” are only shown to teachers. Children see a kind practice note.</p>
         </>
       ) : f.note ? <p className="text-sm mt-3 rounded-xl bg-tint p-3">Sent: “{f.note}”</p> : null}
     </Card>
@@ -48,7 +48,7 @@ export default function Students() {
       <div role="tablist" className="flex gap-1 bg-white border border-rule rounded-xl p-1 w-fit mb-5">
         {tabs.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={sel === k} onClick={() => setSel(k)}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold ${sel === k ? 'bg-navy text-white' : 'text-muted hover:bg-ice'}`}>{l}</button>
+            className={`px-4 min-h-11 rounded-lg text-sm font-semibold ${sel === k ? 'bg-navy text-white' : 'text-muted hover:bg-ice'}`}>{l}</button>
         ))}
       </div>
 

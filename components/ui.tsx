@@ -4,7 +4,7 @@ import type { ReactNode, ButtonHTMLAttributes } from 'react';
 export function Wordmark({ size = 'text-2xl', suffix }: { size?: string; suffix?: string }) {
   return (
     <span className={`font-display ${size} leading-none whitespace-nowrap`}>
-      <span className="text-azure">iLove</span><span className="text-navy">Tests</span>
+      <span className="text-ink-azure">iLove</span><span className="text-navy">Tests</span>
       {suffix && <span className="ml-2 text-xs font-sans font-semibold text-muted align-middle tracking-wide uppercase">{suffix}</span>}
     </span>
   );
@@ -46,5 +46,5 @@ export function Bar({ pct, label }: { pct: number; label?: string }) {
 }
 
 export function Label({ children }: { children: ReactNode }) {
-  return <div className="text-[11px] uppercase tracking-wider font-semibold text-muted mb-1.5">{children}</div>;
+  return <div className="text-xs uppercase tracking-wider font-semibold text-muted mb-1.5">{children}</div>;
 }

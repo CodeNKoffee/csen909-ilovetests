@@ -15,12 +15,13 @@
 @theme {
   --color-navy: #102C41;
   --color-azure: #4790CD;
+  --color-ink-azure: #2B6CA3; /* azure for text: 5.6:1 on white (azure itself is 3.4:1, fills only) */
   --color-sky: #6EB9F2;
   --color-ice: #F1F6FB;
   --color-tint: #E3F0FB;
   --color-cream: #F8FBFE;
   --color-rule: #D6E2EE;
-  --color-muted: #5A6B7A;
+  --color-muted: #46576A;
   --color-sun: #FFC83D;      /* stars and celebration only; navy text on it is 9:1 */
   --color-edge: #0A1F30;     /* 3D edge under navy buttons */
   --color-sky-edge: #3D86C2; /* 3D edge under sky buttons and done path nodes */

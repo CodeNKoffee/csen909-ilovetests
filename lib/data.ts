@@ -118,10 +118,10 @@ export const linaSeed: SeedAnswer[] = [
 
 // Nour's results before this quiz (for the Learning Timeline and Gap Map).
 export const nourHistory = [
-  { exam: 'Adding and subtracting', date: 'Sep', score: 90, concepts: { 'Adding fractions': 100 } },
-  { exam: 'Times tables quiz', date: 'Oct', score: 78, concepts: { 'Times tables': 78 } },
-  { exam: 'Fractions homework 1', date: 'Oct', score: 70, concepts: { 'Comparing fractions': 50 } },
-  { exam: 'Fractions homework 2', date: 'Nov', score: 75, concepts: { 'Comparing fractions': 50 } },
+  { exam: 'Adding and subtracting', date: 'Sep', short: 'Adding', score: 90, concepts: { 'Adding fractions': 100 } },
+  { exam: 'Times tables quiz', date: 'Oct', short: 'Times tables', score: 78, concepts: { 'Times tables': 78 } },
+  { exam: 'Fractions homework 1', date: 'Oct', short: 'Fractions 1', score: 70, concepts: { 'Comparing fractions': 50 } },
+  { exam: 'Fractions homework 2', date: 'Nov', short: 'Fractions 2', score: 75, concepts: { 'Comparing fractions': 50 } },
 ];
 
 export const gapPath = [

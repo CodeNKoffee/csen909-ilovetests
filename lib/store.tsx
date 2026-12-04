@@ -81,6 +81,7 @@ type A =
   | { type: 'confirmAnswer'; id: string; qid: string; by: Actor }
   | { type: 'confirmSub'; id: string; by: Actor }
   | { type: 'confirmRemaining'; id: string }
+  | { type: 'reopenAnswer'; id: string; qid: string; by: Actor }
   | { type: 'flag'; fid: string; state: 'confirmed' | 'dismissed'; note: string }
   | { type: 'announce'; text: string }
   | { type: 'release'; ids: string[] }
@@ -141,6 +142,11 @@ function reducer(s: State, a: A): State {
       const changed = ans.marks.join() !== ans.aiMarks.join();
       return { ...n, audit: log(s, a.by, `${who(a.by)} ${a.by === 'teacher' ? (changed ? 'overrode' : 'confirmed') : 'saved a draft of'} ${a.qid.toUpperCase()}: ${ans.marks.reduce((p, c) => p + c, 0)} mark(s)`) };
     }
+    case 'reopenAnswer': {
+      // Undo for a confirmed or drafted answer (user control and freedom): back to "needs review", marks kept.
+      const n = updAns(s, a.id, a.qid, (x) => ({ ...x, confirmed: false, drafted: false }));
+      return { ...n, audit: log(s, a.by, `${who(a.by)} reopened ${a.qid.toUpperCase()} for review`) };
+    }
     case 'confirmSub': {
       const sub = s.submissions[a.id];
       // Nothing is confirmed in bulk: every answer must already be reviewed.
@@ -191,7 +197,7 @@ function reducer(s: State, a: A): State {
   }
 }
 
-const KEY = 'ilovetests-demo-v1';
+const KEY = 'ilovetests-demo-v2';
 const Ctx = createContext<{ s: State; d: (a: A) => void; ready: boolean } | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {

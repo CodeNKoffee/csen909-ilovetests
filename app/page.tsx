@@ -39,7 +39,7 @@ export default function Home() {
         <ol className="flex flex-wrap gap-2">
           {flow.map((f, i) => (
             <li key={f} className="flex items-center gap-2 text-sm">
-              <span className="bg-white border border-rule rounded-full px-3 py-1.5"><b className="text-azure mr-1">{i + 1}</b>{f}</span>
+              <span className="bg-white border border-rule rounded-full px-3 py-1.5"><b className="text-ink-azure mr-1">{i + 1}</b>{f}</span>
               {i < flow.length - 1 && <span className="text-sky" aria-hidden>→</span>}
             </li>
           ))}

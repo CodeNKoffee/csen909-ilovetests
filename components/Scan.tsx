@@ -7,7 +7,7 @@ export default function Scan({ examId, answers, highlight, blur = false, compact
 }) {
   const exam = exams[examId];
   return (
-    <div className={`relative bg-white rounded-md shadow-sm border border-rule overflow-hidden ${compact ? 'text-[10px]' : 'text-sm'}`}
+    <div className={`relative bg-white rounded-md shadow-sm border border-rule overflow-hidden ${compact ? 'text-xs' : 'text-sm'}`}
       style={{ filter: blur ? 'blur(3.2px)' : undefined, backgroundImage: 'repeating-linear-gradient(transparent 0 27px, #EDF3F9 27px 28px)' }}>
       <div className={compact ? 'p-3' : 'p-5'}>
         <div className="flex justify-between border-b border-navy/30 pb-1 mb-2">

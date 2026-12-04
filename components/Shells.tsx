@@ -35,38 +35,38 @@ export function TeacherShell({ children, title, actions }: { children: ReactNode
   return (
     <div className="min-h-screen flex bg-ice">
       <aside className="hidden md:flex w-60 shrink-0 flex-col bg-white border-r border-rule p-4 gap-1 sticky top-0 h-screen">
-        <Link href="/" className="mb-6 px-2"><Wordmark size="text-xl" suffix="Teachers" /></Link>
+        <Link href="/" className="mb-4 px-2 min-h-11 flex items-center"><Wordmark size="text-xl" suffix="Teachers" /></Link>
         {items.map((it) => {
           const on = it.href === '/teacher/' ? path === it.href : path.startsWith(it.href);
           return (
-            <Link key={it.href} href={it.href} className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold ${on ? 'bg-tint text-navy' : 'text-muted hover:bg-ice'}`}>
+            <Link key={it.href} href={it.href} className={`flex items-center gap-3 px-3 min-h-11 rounded-xl text-sm font-semibold ${on ? 'bg-tint text-navy' : 'text-muted hover:bg-ice'}`}>
               <Icon d={it.icon} /><span className="flex-1">{it.label}</span>
-              {!!it.n && <span className="bg-navy text-white text-[11px] rounded-full px-2">{it.n}</span>}
+              {!!it.n && <span className="bg-navy text-white text-xs rounded-full px-2">{it.n}</span>}
             </Link>
           );
         })}
         <div className="mt-auto p-3 rounded-xl bg-ice text-xs text-muted">
-          <div className="font-semibold text-navy mb-2">Signed in as</div>
-          <div role="radiogroup" aria-label="Role" className="grid grid-cols-2 gap-1">
+          <div className="font-semibold text-navy mb-2" id="role-label">Working as</div>
+          <div role="radiogroup" aria-labelledby="role-label" className="grid gap-1.5">
             {(['teacher', 'assistant'] as const).map((r) => (
               <button key={r} role="radio" aria-checked={s.role === r} onClick={() => d({ type: 'role', role: r })}
-                className={`rounded-lg py-1.5 font-semibold ${s.role === r ? 'bg-navy text-white' : 'bg-white text-navy border border-rule'}`}>
-                {r === 'teacher' ? 'Mrs Rasha' : 'Hatem'}
+                className={`rounded-lg min-h-11 px-3 text-left text-sm font-semibold leading-tight ${s.role === r ? 'bg-navy text-white' : 'bg-white text-navy border border-rule hover:bg-tint'}`}>
+                {r === 'teacher' ? 'Mrs Rasha' : 'Hatem'}<span className="block text-xs font-medium opacity-80">{r === 'teacher' ? 'Teacher' : 'Teaching assistant'}</span>
               </button>
             ))}
           </div>
-          <div className="mt-2">{s.role === 'teacher' ? 'Teacher: confirms and releases.' : 'Assistant: prepares drafts; cannot confirm flags or release.'}</div>
+          <div className="mt-2">{s.role === 'teacher' ? 'The teacher confirms grades and releases results.' : 'The assistant prepares drafts. Only the teacher confirms and releases.'}</div>
         </div>
       </aside>
       <div className="flex-1 min-w-0">
         <div className="bg-white border-b border-rule px-6 py-3 flex items-center gap-6 text-sm">
           <span className="md:hidden"><Wordmark size="text-lg" /></span>
-          <span className="rounded-full border border-rule px-3 py-1 font-semibold">Year 4B ▾</span>
+          <span className="rounded-full bg-tint px-3 py-1 font-semibold">Year 4B</span>
           <span className="hidden sm:inline text-muted">Maths · Maadi Narmer School</span>
           <span className="ml-auto text-muted hidden sm:inline">{s.role === 'teacher' ? 'Mrs Rasha ElNahas' : 'Hatem Soliman (assistant)'}</span>
         </div>
         <div className="md:hidden flex gap-2 overflow-x-auto px-4 py-2 bg-white border-b border-rule">
-          {items.map((it) => <Link key={it.href} href={it.href} className="text-xs font-semibold whitespace-nowrap px-3 py-1.5 rounded-full bg-ice">{it.label}</Link>)}
+          {items.map((it) => <Link key={it.href} href={it.href} className="text-xs font-semibold whitespace-nowrap px-4 min-h-11 inline-flex items-center rounded-full bg-ice">{it.label}</Link>)}
         </div>
         <main className="p-6 pb-48 max-w-[1200px]">
           <div className="flex items-center gap-3 mb-5">
@@ -77,5 +77,33 @@ export function TeacherShell({ children, title, actions }: { children: ReactNode
         </main>
       </div>
     </div>
+  );
+}
+
+/* Where am I in the marking workflow? One row, same on Check, Grade and Release (visibility of system status). */
+export function Flow({ step }: { step: 'check' | 'grade' | 'release' }) {
+  const { s } = useStore();
+  const subs = Object.values(s.submissions);
+  const n = (f: (x: (typeof subs)[number]) => boolean) => subs.filter(f).length;
+  const steps = [
+    { key: 'check', href: '/teacher/check/', label: 'Check text', todo: n((x) => x.status === 'submitted') },
+    { key: 'grade', href: '/teacher/grade/', label: 'Grade', todo: n((x) => x.status === 'checked' || x.status === 'drafted') },
+    { key: 'release', href: '/teacher/release/', label: 'Release', todo: n((x) => x.status === 'confirmed') },
+  ] as const;
+  const at = steps.findIndex((x) => x.key === step);
+  return (
+    <ol className="flex flex-wrap items-center gap-2 mb-5" aria-label="Marking steps">
+      {steps.map((x, i) => (
+        <li key={x.key} className="flex items-center gap-2">
+          <Link href={x.href} aria-current={i === at ? 'step' : undefined}
+            className={`inline-flex items-center gap-2 rounded-full px-4 min-h-11 text-sm font-semibold border ${i === at ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-rule hover:bg-tint'}`}>
+            <span className={`w-6 h-6 rounded-full grid place-items-center text-xs font-bold ${i === at ? 'bg-white text-navy' : 'bg-tint text-navy'}`}>{i + 1}</span>
+            {x.label}
+            <span className={`text-xs font-medium ${i === at ? 'text-white/85' : 'text-muted'}`}>{x.todo ? `${x.todo} waiting` : 'nothing waiting'}</span>
+          </Link>
+          {i < steps.length - 1 && <span aria-hidden className="text-muted">→</span>}
+        </li>
+      ))}
+    </ol>
   );
 }

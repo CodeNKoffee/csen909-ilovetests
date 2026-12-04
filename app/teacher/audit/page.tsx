@@ -33,7 +33,7 @@ export default function Audit() {
         )}
       </Card>
       <Card className="p-5 max-w-3xl mt-4">
-        <div className="text-[11px] uppercase tracking-wider font-semibold text-muted mb-3">Earlier this week (before the demo)</div>
+        <div className="text-xs uppercase tracking-wider font-semibold text-muted mb-3">Earlier this week (before the demo)</div>
         <ol className="space-y-3">
           {earlier.map((e, i) => (
             <li key={i} className="flex items-start gap-3 text-sm">

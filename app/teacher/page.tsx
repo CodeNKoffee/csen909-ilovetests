@@ -44,7 +44,7 @@ export default function TeacherHome() {
                   const st = students.find((x) => x.id === r.id)!;
                   return (
                     <tr key={r.id} className={`border-t border-rule ${r.live ? 'bg-tint/50' : ''}`}>
-                      <td className="py-2.5 font-semibold">{st.name}{r.live && <span className="ml-2 text-[11px] text-azure">live demo</span>}</td>
+                      <td className="py-2.5 font-semibold">{st.name}{r.live && <span className="ml-2 text-xs text-ink-azure">live demo</span>}</td>
                       <td><Chip tone={r.status === 'confirmed' || r.status === 'released' ? 'sky' : r.status === 'due' ? 'line' : 'tint'}>{statusText[r.status]}</Chip></td>
                       <td className="text-right tabular-nums">{['drafted', 'confirmed', 'released'].includes(r.status) ? `${r.score} / ${maxOf('frac')}` : '—'}</td>
                     </tr>
@@ -66,12 +66,20 @@ export default function TeacherHome() {
         <div className="space-y-4">
           <Card className="p-5">
             <Label>Needs your attention</Label>
-            <ul className="text-sm space-y-2">
-              <li>{openFlags} red flag(s) to confirm or dismiss</li>
-              <li>2 pupils with repeating mistakes</li>
-              <li>{n(['drafted'])} draft(s) from Hatem to sign off</li>
+            <ul className="text-sm -mx-2">
+              {[
+                { href: '/teacher/students/', n: openFlags, text: 'red flag(s) to confirm or dismiss' },
+                { href: '/teacher/students/', n: 2, text: 'pupils with repeating mistakes' },
+                { href: '/teacher/grade/', n: n(['drafted']), text: 'draft(s) from Hatem to sign off' },
+              ].map((r) => (
+                <li key={r.text}>
+                  <Link href={r.href} className="flex items-center gap-3 rounded-xl px-2 min-h-11 hover:bg-tint">
+                    <span className={`w-7 h-7 shrink-0 rounded-full grid place-items-center text-xs font-bold ${r.n ? 'bg-navy text-white' : 'bg-tint text-navy'}`}>{r.n}</span>
+                    <span className="flex-1">{r.text}</span><span aria-hidden className="text-muted">→</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
-            <LinkBtn href="/teacher/students/" kind="soft" className="w-full mt-3">Open Students</LinkBtn>
           </Card>
           <Card className="p-5">
             <Label>Assistants</Label>
@@ -80,7 +88,7 @@ export default function TeacherHome() {
           </Card>
           <Card className="p-5 text-sm">
             <Label>Shortcuts</Label>
-            <Link href="/teacher/audit/" className="underline">See every decision in the audit trail</Link>
+            <LinkBtn href="/teacher/audit/" kind="ghost" className="w-full">See every decision in the audit trail</LinkBtn>
           </Card>
         </div>
       </div>

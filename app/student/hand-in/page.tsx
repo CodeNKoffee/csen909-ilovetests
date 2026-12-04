@@ -109,7 +109,7 @@ function Wizard() {
         <div className="space-y-4 rise">
           <LukkiBubble still>Which work are you handing in?</LukkiBubble>
           <div role="radiogroup" aria-label="Work to hand in">
-            <button type="button" role="radio" aria-checked="true" onClick={() => setStep(1)}
+            <button type="button" role="radio" aria-checked="true"
               className="press w-full text-left flex items-center gap-3.5 rounded-3xl border-[3px] border-navy bg-white p-4 [--edge:var(--color-navy)]">
               <span className="grid place-items-center w-14 h-14 rounded-2xl bg-tint shrink-0"><Icon name="paper" size={26} /></span>
               <span className="flex-1">
@@ -165,6 +165,7 @@ function Wizard() {
           )}
           <Thumbs shots={shots} answers={sub.answers} />
           {current < 0 && <KidButton className="w-full" onClick={() => setStep(2)}>Next: check my pages</KidButton>}
+          <KidButton kind="white" size="md" className="w-full" onClick={() => setStep(0)}><Icon name="left" size={18} />Back</KidButton>
         </div>
       )}
 

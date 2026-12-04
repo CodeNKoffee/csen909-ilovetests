@@ -41,8 +41,8 @@ export default function DemoGuide() {
     )}
     <aside className="hidden md:block fixed bottom-4 right-4 z-50 w-[290px] bg-white rounded-2xl border border-rule shadow-xl text-sm" aria-label="Demo guide" data-demo-guide>
       <div className="flex items-center gap-2 px-4 pt-3">
-        <span className="text-[11px] uppercase tracking-wider font-semibold text-muted">Demo guide · {doneCount}/{steps.length}</span>
-        <button onClick={() => setOpen(!open)} className="ml-auto text-xs font-semibold underline" aria-expanded={open}>{open ? 'Hide steps' : 'All steps'}</button>
+        <span className="text-xs uppercase tracking-wider font-semibold text-muted">Demo guide · {doneCount}/{steps.length}</span>
+        <button onClick={() => setOpen(!open)} className="ml-auto text-xs font-semibold underline min-h-11 px-2 -mr-2" aria-expanded={open}>{open ? 'Hide steps' : 'All steps'}</button>
       </div>
       <div className="mx-4 mt-2 h-1.5 rounded-full bg-tint"><div className="h-full rounded-full bg-azure" style={{ width: `${(doneCount / steps.length) * 100}%` }} /></div>
       {open && (
@@ -50,8 +50,8 @@ export default function DemoGuide() {
           {steps.map((x, i) => (
             <li key={i}>
               <Link href={x.href} className={`flex gap-2 items-start rounded-lg px-2 py-1 ${i === next ? 'bg-tint' : 'hover:bg-ice'}`}>
-                <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full grid place-items-center text-[11px] font-bold ${x.done ? 'bg-azure text-white' : 'border border-rule text-muted'}`}>{x.done ? '✓' : i + 1}</span>
-                <span className={x.done ? 'text-muted line-through' : ''}>{x.label} <span className="text-[11px] text-muted">· {x.who}</span></span>
+                <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full grid place-items-center text-xs font-bold ${x.done ? 'bg-azure text-white' : 'border border-rule text-muted'}`}>{x.done ? '✓' : i + 1}</span>
+                <span className={x.done ? 'text-muted line-through' : ''}>{x.label} <span className="text-xs text-muted">· {x.who}</span></span>
               </Link>
             </li>
           ))}
@@ -60,15 +60,15 @@ export default function DemoGuide() {
       <div className="px-4 py-2.5">
         {cur ? (
           <Link href={cur.href} className="flex items-center gap-2 rounded-xl bg-navy text-white px-3 py-2 font-semibold">
-            <span className="text-[11px] bg-white/20 rounded-full px-2">{next + 1}</span><span className="flex-1 leading-tight">{cur.label}</span><span aria-hidden>→</span>
+            <span className="text-xs bg-white/20 rounded-full px-2">{next + 1}</span><span className="flex-1 leading-tight">{cur.label}</span><span aria-hidden>→</span>
           </Link>
         ) : <div className="rounded-xl bg-tint px-3 py-2 font-semibold">All 8 steps done. That is the full loop.</div>}
       </div>
-      <div className="flex items-center gap-2 px-4 pb-2.5 text-[11px] text-muted">
+      <div className="flex items-center gap-2 px-4 pb-2.5 text-xs text-muted">
         <span>All AI output is simulated.</span>
         {sure
-          ? <span className="ml-auto flex gap-2"><button className="underline font-semibold text-navy" onClick={() => { d({ type: 'reset' }); setSure(false); }}>Yes, reset</button><button className="underline" onClick={() => setSure(false)}>Cancel</button></span>
-          : <button onClick={() => setSure(true)} className="ml-auto underline">Reset demo</button>}
+          ? <span className="ml-auto flex gap-2"><button className="underline font-semibold text-navy min-h-11 px-2" onClick={() => { d({ type: 'reset' }); setSure(false); }}>Yes, reset</button><button className="underline min-h-11 px-2" onClick={() => setSure(false)}>Cancel</button></span>
+          : <button onClick={() => setSure(true)} className="ml-auto underline min-h-11 px-2 -mr-2">Reset demo</button>}
       </div>
     </aside>
     </>

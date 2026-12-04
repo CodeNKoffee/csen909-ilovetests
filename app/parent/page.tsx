@@ -108,8 +108,8 @@ function Digest() {
                 <span className={`h-1.5 w-full rounded-full ${x.state === 'done' ? 'bg-sky' : x.state === 'now' ? 'bg-white' : 'bg-white/20'}`} />
                 <span className={`text-[12px] leading-tight ${x.state === 'later' ? 'text-white/70' : 'font-bold'}`}>
                   {x.state === 'done' && <Icon name="check" size={12} strokeWidth={3.2} className="inline -mt-0.5 mr-0.5" />}{x.t}
-                  <span className="sr-only">{x.state === 'done' ? ' (done)' : x.state === 'now' ? ' (now)' : ' (not yet)'}</span>
                 </span>
+                <span className="text-[12px] font-semibold text-white/85 -mt-1">{x.state === 'done' ? 'Done' : x.state === 'now' ? 'Happening now' : 'Not yet'}</span>
               </li>
             ))}
           </ol>

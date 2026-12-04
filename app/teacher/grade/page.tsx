@@ -2,8 +2,8 @@
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { TeacherShell } from '@/components/Shells';
-import { Btn, Card, Chip, Label, Bar } from '@/components/ui';
+import { TeacherShell, Flow } from '@/components/Shells';
+import { Btn, Card, Chip, Label, Bar, LinkBtn } from '@/components/ui';
 import Scan from '@/components/Scan';
 import { useStore, total, maxOf, type AnswerState } from '@/lib/store';
 import { exams, students, nourHistory } from '@/lib/data';
@@ -14,20 +14,33 @@ const sum = (a: number[]) => a.reduce((p, c) => p + c, 0);
 function Queue() {
   const { s } = useStore();
   const subs = Object.values(s.submissions);
+  const todo = subs.filter((x) => ['checked', 'drafted'].includes(x.status));
+  const needCheck = subs.filter((x) => x.status === 'submitted');
+  const waiting = subs.filter((x) => x.status === 'due');
+  const nameOf = (x: (typeof subs)[number]) => students.find((t) => t.id === x.studentId)!.name;
   return (
     <TeacherShell title="Grade">
+      <Flow step="grade" />
       <p className="text-sm text-muted mb-4">The AI suggests marks from the mark scheme. Every mark is confirmed by Mrs Rasha.</p>
-      <div className="grid md:grid-cols-2 gap-4">
-        {subs.map((x) => (
-          <Card key={x.id} className="p-5">
-            <Label>{exams[x.examId].className}</Label>
-            <div className="font-display text-lg">{students.find((t) => t.id === x.studentId)!.name}</div>
-            <div className="text-sm text-muted">{exams[x.examId].title} · {statusText[x.status]}</div>
-            {['checked', 'drafted'].includes(x.status) && <Link href={`/teacher/grade/?sub=${x.id}`} className="inline-block mt-3 bg-navy text-white rounded-xl px-4 py-2 text-sm font-semibold">Open grading</Link>}
-            {x.status === 'submitted' && <Link href={`/teacher/check/?sub=${x.id}`} className="inline-block mt-3 underline text-sm">Check the text first</Link>}
-          </Card>
-        ))}
-      </div>
+      {todo.length > 0 ? (
+        <div className="grid md:grid-cols-2 gap-4">
+          {todo.map((x) => (
+            <Card key={x.id} className="p-5">
+              <Label>{exams[x.examId].className}</Label>
+              <div className="font-display text-lg">{nameOf(x)}</div>
+              <div className="text-sm text-muted">{exams[x.examId].title} · {statusText[x.status]}</div>
+              <LinkBtn href={`/teacher/grade/?sub=${x.id}`} className="mt-3">Open grading</LinkBtn>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <Card className="p-6 max-w-xl">
+          <div className="font-semibold">Nothing to grade right now.</div>
+          <p className="text-sm text-muted mt-1">{needCheck.length ? `${needCheck.map(nameOf).join(', ')} still needs the text check. Grading starts after it.` : 'Work appears here after its text has been checked.'}</p>
+          {needCheck.length > 0 && <LinkBtn href="/teacher/check/" className="mt-3">Go to Check text</LinkBtn>}
+        </Card>
+      )}
+      {waiting.length > 0 && <p className="text-sm text-muted mt-4"><b className="text-navy">Not handed in yet:</b> {waiting.map(nameOf).join(', ')}.</p>}
     </TeacherShell>
   );
 }
@@ -43,7 +56,7 @@ function MemoryCompare({ a }: { a: AnswerState }) {
         <div className="text-muted">{a.reason}</div>
       </div>
       <div className="rounded-xl border-2 border-azure p-3 bg-cream">
-        <div className="font-semibold text-azure">With history</div>
+        <div className="font-semibold text-ink-azure">With history</div>
         <div className="font-display text-lg">{hist} mark(s)</div>
         <div className="text-muted">{a.hint ?? 'No pattern in earlier work.'}</div>
       </div>
@@ -65,7 +78,7 @@ function AnswerCard({ id, a, active, onOpen }: { id: string; a: AnswerState; act
   return (
     <Card className={`p-4 ${active ? 'border-2 border-azure' : ''}`}>
       <button className="w-full flex items-center gap-2 text-left" onClick={onOpen} aria-expanded={active}>
-        <span className={`w-6 h-6 rounded-full grid place-items-center text-[11px] font-bold ${a.confirmed ? 'bg-azure text-white' : a.drafted ? 'border-2 border-azure text-azure' : 'border border-rule'}`}>{a.confirmed ? '✓' : a.drafted ? 'D' : q.n}</span>
+        <span className={`w-6 h-6 rounded-full grid place-items-center text-xs font-bold ${a.confirmed ? 'bg-azure text-white' : a.drafted ? 'border-2 border-azure text-ink-azure' : 'border border-rule'}`}>{a.confirmed ? '✓' : a.drafted ? 'D' : q.n}</span>
         <span className="font-semibold">Q{q.n}</span>
         <span className="text-sm text-muted truncate">{q.concept}</span>
         {a.hint && !a.confirmed && <Chip tone="navy" className="shrink-0">Second look</Chip>}
@@ -97,7 +110,7 @@ function AnswerCard({ id, a, active, onOpen }: { id: string; a: AnswerState; act
                 );
               })}
             </ul>
-            <p className="text-xs text-muted mt-2"><b>AI reason:</b> {a.reason}{overridden && <span className="text-azure font-semibold"> · You changed the AI suggestion</span>}</p>
+            <p className="text-xs text-muted mt-2"><b>AI reason:</b> {a.reason}{overridden && <span className="text-ink-azure font-semibold"> · You changed the AI suggestion</span>}</p>
           </div>
 
           {a.notInScheme && (
@@ -111,12 +124,13 @@ function AnswerCard({ id, a, active, onOpen }: { id: string; a: AnswerState; act
           {s.memoryOn && <MemoryCompare a={a} />}
 
           <div className="mt-3">
-            <label className="text-[11px] uppercase tracking-wider font-semibold text-muted" htmlFor={`c-${a.qid}`}>Comment for {students.find((t) => t.id === sub.studentId)!.name.split(' ')[0]} (suggested, edit freely)</label>
+            <label className="text-xs uppercase tracking-wider font-semibold text-muted" htmlFor={`c-${a.qid}`}>Comment for {students.find((t) => t.id === sub.studentId)!.name.split(' ')[0]} (suggested, edit freely)</label>
             <textarea id={`c-${a.qid}`} value={a.comment} onChange={(e) => d({ type: 'setComment', id, qid: a.qid, text: e.target.value })}
               className="mt-1 w-full border border-rule rounded-xl px-3 py-2 text-sm min-h-16" />
           </div>
           <div className="flex flex-wrap gap-2 mt-3">
-            {(teacher || !a.notInScheme) && <Btn onClick={() => d({ type: 'confirmAnswer', id, qid: a.qid, by: s.role })}>{teacher ? (overridden ? `Confirm my marks (${got})` : `Confirm AI marks (${got})`) : 'Save as draft (not a grade)'}</Btn>}
+            {(a.confirmed || a.drafted) && <Btn kind="soft" onClick={() => d({ type: 'reopenAnswer', id, qid: a.qid, by: s.role })}>Undo: reopen this answer</Btn>}
+            {(teacher || !a.notInScheme) && !a.confirmed && <Btn onClick={() => d({ type: 'confirmAnswer', id, qid: a.qid, by: s.role })}>{teacher ? (overridden ? `Confirm my marks (${got})` : `Confirm AI marks (${got})`) : 'Save as draft (not a grade)'}</Btn>}
             <Btn kind="ghost" onClick={() => d({ type: 'notInScheme', id, qid: a.qid, by: s.role })}>{a.notInScheme ? 'Back to mark scheme' : teacher ? 'Not in the mark scheme' : 'Not in the mark scheme: ask Mrs Rasha'}</Btn>
           </div>
         </div>
@@ -142,11 +156,12 @@ function Grade({ id }: { id: string }) {
   const n = sub.answers.length;
 
   if (['due', 'submitted'].includes(sub.status)) {
-    return <TeacherShell title="Grade"><Card className="p-6">The text for {student.name} is not checked yet. <Link className="underline" href={`/teacher/check/?sub=${id}`}>Check text first</Link>.</Card></TeacherShell>;
+    return <TeacherShell title="Grade"><Flow step="grade" /><Card className="p-6">The text for {student.name} is not checked yet. <Link className="underline" href={`/teacher/check/?sub=${id}`}>Check text first</Link>.</Card></TeacherShell>;
   }
   if (['confirmed', 'released'].includes(sub.status)) {
     return (
       <TeacherShell title={`Grade · ${student.name}`}>
+        <Flow step={sub.status === 'confirmed' ? 'release' : 'grade'} />
         <Card className="p-6">
           <div className="font-display text-2xl">{total(sub)} / {maxOf(sub.examId)}</div>
           <div className="text-sm text-muted">Confirmed by Mrs Rasha · {statusText[sub.status]}</div>
@@ -162,6 +177,15 @@ function Grade({ id }: { id: string }) {
         <input type="checkbox" checked={s.memoryOn} onChange={(e) => d({ type: 'memory', on: e.target.checked })} className="accent-[#4790CD] w-4 h-4" />
         Show {student.name.split(' ')[0]}’s history
       </label>}>
+      <Flow step="grade" />
+      <details className="mb-4 rounded-xl bg-white border border-rule px-4 py-2 text-sm">
+        <summary className="cursor-pointer font-semibold min-h-11 flex items-center">What do Draft, Confirmed and Needs your decision mean?</summary>
+        <ul className="pb-2 space-y-1 text-muted">
+          <li><b className="text-navy">Draft:</b> the assistant saved marks. It is not a grade yet.</li>
+          <li><b className="text-navy">Confirmed:</b> the teacher checked the marks. Only confirmed marks can be released.</li>
+          <li><b className="text-navy">Needs your decision:</b> the answer is not in the mark scheme. Only the teacher sets its marks.</li>
+        </ul>
+      </details>
       {sub.status === 'drafted' && teacher && (
         <div className="mb-4 rounded-xl bg-tint border border-sky px-4 py-3 text-sm"><b>Draft from Hatem.</b> Review each answer and confirm. Nothing reaches {student.name.split(' ')[0]} until you release it.</div>
       )}
@@ -190,7 +214,7 @@ function Grade({ id }: { id: string }) {
           <p className="text-xs text-muted">Answers that need a second look are opened first.{waiting.length > 0 && <b className="text-navy"> {waiting.length} waiting for {teacher ? 'your decision' : 'Mrs Rasha'}.</b>}</p>
           {sub.answers.map((a) => <AnswerCard key={a.qid} id={id} a={a} active={open === a.qid} onOpen={() => setOpen(open === a.qid ? '' : a.qid)} />)}
           <Card className="p-4">
-            <label className="text-[11px] uppercase tracking-wider font-semibold text-muted" htmlFor="general">General comment</label>
+            <label className="text-xs uppercase tracking-wider font-semibold text-muted" htmlFor="general">General comment</label>
             <textarea id="general" value={sub.comment} onChange={(e) => d({ type: 'setGeneral', id, text: e.target.value })}
               placeholder={exam.lang === 'de' ? 'Allgemeiner Kommentar…' : 'e.g. Lovely neat working, Nour. Let’s practise comparing fractions this week.'}
               className="mt-1 w-full border border-rule rounded-xl px-3 py-2 text-sm min-h-16" />
@@ -208,6 +232,11 @@ function Grade({ id }: { id: string }) {
                 router.push(teacher ? '/teacher/students/' : '/teacher/');
               }}>{teacher ? 'Confirm all grades' : 'Send draft to Mrs Rasha'}</Btn>
             </div>
+            {(teacher ? confirmed < n : drafted < n) && (
+              <p className="text-xs text-muted mt-2 text-right" role="status">
+                {teacher ? `Confirm ${n - confirmed} more answer${n - confirmed === 1 ? '' : 's'} first. Open an answer above, or use “confirm the other” if you are happy with them.` : `Save a draft of ${n - drafted} more answer${n - drafted === 1 ? '' : 's'} first.`}
+              </p>
+            )}
           </Card>
         </div>
       </div>
