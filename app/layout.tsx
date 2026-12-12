@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { StoreProvider } from '@/lib/store';
 import DemoGuide from '@/components/DemoGuide';
+import ViewSwitch from '@/components/ViewSwitch';
 
 const SITE = 'https://ilovetests.hatemsoliman.dev';
 const description = 'iLoveTests: AI-assisted exam marking and learning-gap detection for Grades 1–5. The teacher confirms every step. CSEN 909 HCI prototype.';
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
         <StoreProvider>
           {children}
+          <ViewSwitch />
           <DemoGuide />
         </StoreProvider>
       </body>
