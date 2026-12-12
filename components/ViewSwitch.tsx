@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 // The one line that differs between the two designs.
-const OTHER = { label: 'Design B', href: 'https://ilovetests-b.hatemsoliman.dev/' };
+const OTHER = { label: 'Design B', href: 'https://csen909-ilovetests-design-b.vercel.app/' };
 
 const views = [
   { href: '/', label: 'Start' },
